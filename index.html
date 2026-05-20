@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FlowerDance | ECCV 2026</title>
+    <meta
+      name="description"
+      content="FlowerDance: MeanFlow for Efficient and Refined 3D Dance Generation."
+    />
+    <meta property="og:title" content="FlowerDance" />
+    <meta
+      property="og:description"
+      content="MeanFlow for efficient and refined 3D dance generation."
+    />
+    <meta property="og:image" content="assets/images/video_poster.jpg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="paper-hero">
+      <nav class="topbar" aria-label="Primary">
+        <a class="brand" href="#">FlowerDance</a>
+        <div class="navlinks">
+          <a href="#abstract">Abstract</a>
+          <a href="#video">Video</a>
+          <a href="#method">Method</a>
+          <a href="#efficiency">Efficiency</a>
+          <a href="#results">Results</a>
+          <a href="#bibtex">BibTeX</a>
+        </div>
+      </nav>
+
+      <section class="hero-title" aria-labelledby="page-title">
+        <p class="venue">ECCV 2026</p>
+        <h1 id="page-title">FlowerDance</h1>
+        <p class="subtitle">
+          MeanFlow for Efficient and Refined 3D Dance Generation
+        </p>
+
+        <p class="authors">
+          <span>Kaixing Yang<sup>1</sup></span>
+          <span>Xulong Tang<sup>2</sup></span>
+          <span>Ziqiao Peng<sup>1</sup></span>
+          <span>Xiangyue Zhang<sup>3</sup></span>
+          <span>Chubin Chen<sup>4</sup></span>
+          <span>Xukun Zhou<sup>1</sup></span>
+          <span>Puwei Wang<sup>1,&dagger;</sup></span>
+          <span>Hongyan Liu<sup>4,&dagger;</sup></span>
+          <span>Jun He<sup>1</sup></span>
+        </p>
+        <p class="affiliations">
+          <span><sup>1</sup>Renmin University of China</span>
+          <span><sup>2</sup>Malou Tech Inc</span>
+          <span><sup>3</sup>Wuhan University</span>
+          <span><sup>4</sup>Tsinghua University</span>
+        </p>
+        <p class="author-notes"><sup>&dagger;</sup>Corresponding Authors</p>
+
+        <div class="actions" aria-label="Project links">
+          <a class="button primary" href="https://arxiv.org/abs/2511.21029">Paper</a>
+          <a class="button" href="assets/videos/flowerdance-eccv.mp4">Video</a>
+          <a class="button" href="https://github.com/XulongT/FlowerDance">Code</a>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section id="abstract" class="section abstract-section">
+        <div class="abstract-card">
+          <p class="section-kicker">Abstract</p>
+          <p>
+            Music-to-dance generation translates auditory signals into expressive
+            human motion, yet existing approaches still struggle to balance refined
+            3D motion quality with strict inference budgets. <strong>FlowerDance</strong>
+            is designed for both physically plausible, artistically expressive motion
+            and efficient generation in speed and memory usage.
+          </p>
+          <p>
+            FlowerDance combines <strong>MeanFlow</strong> with Physical Consistency
+            Constraints for high-quality few-step sampling, and uses a lightweight
+            non-autoregressive <strong>BiMamba</strong> backbone with Channel-Level
+            Fusion for long-horizon music-to-dance synthesis. It also
+            supports motion editing through time-decayed soft masking, enabling users
+            to refine generated dance sequences interactively.
+          </p>
+        </div>
+      </section>
+
+      <section id="video" class="section overview-section">
+        <div class="section-heading center">
+          <p class="section-kicker">Overview Video</p>
+          <h2>Video</h2>
+        </div>
+        <video
+          class="overview-video"
+          controls
+          playsinline
+          poster="assets/images/video_poster.jpg"
+        >
+          <source src="assets/videos/flowerdance-eccv.mp4" type="video/mp4" />
+        </video>
+      </section>
+
+      <section id="method" class="section feature-section">
+        <div class="section-heading">
+          <p class="section-kicker">Method</p>
+          <h2>FlowerDance Framework</h2>
+        </div>
+        <div class="method-panel">
+          <figure class="figure-panel method-figure">
+            <img src="assets/images/paper/method.jpg" alt="FlowerDance model architecture" />
+          </figure>
+          <div class="method-list method-grid" aria-label="Method modules">
+            <article>
+              <span>01</span>
+              <h3>MeanFlow Few-Step Generation</h3>
+              <p>Predicts interval-averaged velocity for stable, high-fidelity sampling.</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>Physical Consistency Constraints</h3>
+              <p>Regularizes reconstructed motion, velocity, and 3D joints toward plausible kinematics.</p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3>BiMamba Channel-Level Fusion</h3>
+              <p>Uses a lightweight non-autoregressive backbone for long-horizon music-motion alignment.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="efficiency" class="section feature-section">
+        <div class="section-heading wide">
+          <p class="section-kicker">Efficiency</p>
+          <h2 class="single-line">Fast Long-Horizon Generation</h2>
+        </div>
+        <div class="efficiency-layout">
+          <figure class="figure-panel efficiency-figure">
+            <img src="assets/images/paper/efficiency.jpg" alt="FlowerDance efficiency comparison" />
+          </figure>
+          <div class="stat-grid" aria-label="Efficiency summary">
+            <div class="stat-card">
+              <strong>63M</strong>
+              <span>Params</span>
+            </div>
+            <div class="stat-card">
+              <strong>4145</strong>
+              <span>FPS</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="results" class="section">
+        <div class="section-heading">
+          <p class="section-kicker">Results</p>
+          <h2>Music-to-Dance Results</h2>
+        </div>
+
+        <section class="result-group" aria-labelledby="comparison-results">
+          <div class="group-heading">
+            <h3 id="comparison-results">Comparison</h3>
+          </div>
+          <div class="clip-grid">
+            <article class="result-card">
+              <video controls loop playsinline preload="metadata" poster="assets/images/clips/comparison_mega.jpg">
+                <source src="assets/videos/clips/comparison_mega.mp4" type="video/mp4" />
+              </video>
+              <h4>Ours vs MEGA</h4>
+            </article>
+            <article class="result-card">
+              <video controls loop playsinline preload="metadata" poster="assets/images/clips/comparison_lodge.jpg">
+                <source src="assets/videos/clips/comparison_lodge.mp4" type="video/mp4" />
+              </video>
+              <h4>Ours vs Lodge</h4>
+            </article>
+            <article class="result-card">
+              <video controls loop playsinline preload="metadata" poster="assets/images/clips/comparison_finenet.jpg">
+                <source src="assets/videos/clips/comparison_finenet.mp4" type="video/mp4" />
+              </video>
+              <h4>Ours vs FineNet</h4>
+            </article>
+            <article class="result-card">
+              <video controls loop playsinline preload="metadata" poster="assets/images/clips/comparison_fourway_1.jpg">
+                <source src="assets/videos/clips/comparison_fourway_1.mp4" type="video/mp4" />
+              </video>
+              <h4>Four-Way Comparison I</h4>
+            </article>
+            <article class="result-card">
+              <video controls loop playsinline preload="metadata" poster="assets/images/clips/comparison_fourway_2.jpg">
+                <source src="assets/videos/clips/comparison_fourway_2.mp4" type="video/mp4" />
+              </video>
+              <h4>Four-Way Comparison II</h4>
+            </article>
+          </div>
+        </section>
+
+        <section class="result-group" aria-labelledby="ablation-results">
+          <div class="group-heading">
+            <h3 id="ablation-results">Ablation</h3>
+          </div>
+          <div class="clip-grid">
+            <article class="result-card">
+              <video controls loop playsinline preload="metadata" poster="assets/images/clips/ablation_generative_model.jpg">
+                <source src="assets/videos/clips/ablation_generative_model.mp4" type="video/mp4" />
+              </video>
+              <h4>Generative Model</h4>
+            </article>
+            <article class="result-card">
+              <video controls loop playsinline preload="metadata" poster="assets/images/clips/ablation_model_backbone.jpg">
+                <source src="assets/videos/clips/ablation_model_backbone.mp4" type="video/mp4" />
+              </video>
+              <h4>Model Backbone</h4>
+            </article>
+            <article class="result-card">
+              <video controls loop playsinline preload="metadata" poster="assets/images/clips/ablation_channel_fusion.jpg">
+                <source src="assets/videos/clips/ablation_channel_fusion.mp4" type="video/mp4" />
+              </video>
+              <h4>Channel-Level Fusion</h4>
+            </article>
+            <article class="result-card">
+              <video controls loop playsinline preload="metadata" poster="assets/images/clips/ablation_pcc.jpg">
+                <source src="assets/videos/clips/ablation_pcc.mp4" type="video/mp4" />
+              </video>
+              <h4>Physical Consistency Constraint</h4>
+            </article>
+            <article class="result-card">
+              <video controls loop playsinline preload="metadata" poster="assets/images/clips/ablation_meanflow_loss.jpg">
+                <source src="assets/videos/clips/ablation_meanflow_loss.mp4" type="video/mp4" />
+              </video>
+              <h4>MeanFlow Loss</h4>
+            </article>
+            <article class="result-card">
+              <video controls loop playsinline preload="metadata" poster="assets/images/clips/ablation_sampling_strategy.jpg">
+                <source src="assets/videos/clips/ablation_sampling_strategy.mp4" type="video/mp4" />
+              </video>
+              <h4>Sampling Strategy</h4>
+            </article>
+            <article class="result-card">
+              <video controls loop playsinline preload="metadata" poster="assets/images/clips/ablation_ode_step.jpg">
+                <source src="assets/videos/clips/ablation_ode_step.mp4" type="video/mp4" />
+              </video>
+              <h4>ODE Sampling Step</h4>
+            </article>
+            <article class="result-card">
+              <video controls loop playsinline preload="metadata" poster="assets/images/clips/ablation_motion_editing.jpg">
+                <source src="assets/videos/clips/ablation_motion_editing.mp4" type="video/mp4" />
+              </video>
+              <h4>Motion Editing</h4>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section id="bibtex" class="section citation-section">
+        <div class="section-heading">
+          <p class="section-kicker">Citation</p>
+          <h2>BibTeX</h2>
+        </div>
+        <pre><code>@inproceedings{yang2026flowerdance,
+  title={FlowerDance: MeanFlow for Efficient and Refined 3D Dance Generation},
+  author={Yang, Kaixing and Tang, Xulong and Peng, Ziqiao and Zhang, Xiangyue and Chen, Chubin and Zhou, Xukun and Wang, Puwei and Liu, Hongyan and He, Jun},
+  booktitle={European Conference on Computer Vision (ECCV)},
+  year={2026}
+}</code></pre>
+      </section>
+    </main>
+
+    <footer>
+      <p>FlowerDance &middot; ECCV 2026</p>
+    </footer>
+  </body>
+</html>
